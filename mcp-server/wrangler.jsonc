@@ -1,0 +1,48 @@
+{
+	"name": "cf-ai-dbagent-mcp",
+	"main": "src/worker.js",
+	"compatibility_date": "2025-01-01",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	// Hyperdrive gives your Worker a Postgres connection string that routes through
+	// Cloudflare's connection pooling infrastructure.
+	// Create one with:  wrangler hyperdrive create cf-ai-dbagent-pg --connection-string "postgres://..."
+	// Then paste the generated ID below.
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "9122c0625f9442249158072bee57a371"
+		}
+	],
+	// The MCP server runs as a Durable Object so the pg pool survives across
+	// requests to the same instance.
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "MCP_AGENT",
+				"class_name": "PgSchemaExplorerAgent"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"PgSchemaExplorerAgent"
+			]
+		}
+	],
+	// Workers AI binding -- used by generate_sql tool.
+	"ai": {
+		"binding": "AI"
+	},
+	// Public vars -- safe to commit.
+	"vars": {
+		"PG_SCHEMA": "public",
+		"PG_MAX_ROWS": "1000",
+		"PG_QUERY_TIMEOUT": "30000",
+		"PG_READ_ONLY": "true"
+		// "PG_WRITE_ENABLED": "true"  // uncomment to register execute_write tool
+	}
+}

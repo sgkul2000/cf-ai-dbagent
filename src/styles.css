@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base */
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* SQL syntax highlighting */
+.sql-keyword { @apply text-blue-400 font-semibold; }
+.sql-string   { @apply text-emerald-400; }
+.sql-number   { @apply text-amber-400; }
+.sql-comment  { @apply text-zinc-500 italic; }
+
+/* SQL code block */
+pre.sql-block {
+  @apply rounded-lg bg-zinc-900 border border-zinc-700/60 px-4 py-3 text-xs font-mono leading-relaxed;
+  tab-size: 2;
+}
+
+/* Typing bounce */
+@keyframes bounce-dot {
+  0%, 80%, 100% { transform: translateY(0); }
+  40%           { transform: translateY(-5px); }
+}
+.animate-bounce {
+  animation: bounce-dot 1.2s infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-zinc-700 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-zinc-600; }
+
+/* Markdown content — bypasses Tailwind Preflight list reset */
+.md ol {
+  list-style-type: decimal;
+  padding-left: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+.md ul {
+  list-style-type: disc;
+  padding-left: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+.md li {
+  line-height: 1.65;
+  margin-bottom: 0.2rem;
+}
+/* Suppress block-paragraph margin inside list items */
+.md li > p { margin: 0; }
+.md p {
+  line-height: 1.65;
+  margin-bottom: 0.5rem;
+}
+.md p:last-child { margin-bottom: 0; }
+.md h1 { font-size: 1.1rem; font-weight: 600; margin: 0.75rem 0 0.25rem; }
+.md h2 { font-size: 1rem;   font-weight: 600; margin: 0.65rem 0 0.2rem; }
+.md h3 { font-size: 0.875rem; font-weight: 600; margin: 0.5rem 0 0.2rem; }
+.md strong { font-weight: 600; color: #f4f4f5; }
+.md em     { font-style: italic; }
+.md a      { color: #60a5fa; text-decoration: underline; }
+.md blockquote {
+  border-left: 2px solid #52525b;
+  padding-left: 0.75rem;
+  font-style: italic;
+  color: #a1a1aa;
+  margin: 0.5rem 0;
+}
+.md hr { border-color: #3f3f46; margin: 0.75rem 0; }
+.md table { width: 100%; border-collapse: collapse; font-size: 0.75rem; margin: 0.5rem 0; }
+.md th {
+  padding: 0.4rem 0.75rem;
+  background: rgba(39,39,42,0.8);
+  color: #a1a1aa;
+  font-weight: 500;
+  text-align: left;
+  border-bottom: 1px solid rgba(63,63,70,0.6);
+}
+.md td {
+  padding: 0.35rem 0.75rem;
+  font-family: ui-monospace, monospace;
+  color: #d4d4d8;
+  border-bottom: 1px solid rgba(39,39,42,0.4);
+}

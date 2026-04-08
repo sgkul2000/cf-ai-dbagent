@@ -1,0 +1,47 @@
+{
+  "name": "cf-ai-dbagent",
+  "main": "src/server.ts",
+  "compatibility_date": "2025-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Assets config -- Vite builds the React frontend into ./dist
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+
+  // DatabaseAgent Durable Object
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "DATABASE_AGENT",
+        "class_name": "DatabaseAgent"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["DatabaseAgent"]
+    }
+  ],
+
+  // Workers AI -- all calls routed through AI Gateway for logging + caching
+  "ai": {
+    "binding": "AI"
+  },
+
+  // Vectorize index for semantic schema search
+  "vectorize": [
+    {
+      "binding": "VECTORIZE",
+      "index_name": "schema-embeddings"
+    }
+  ],
+
+  // Public vars -- update MCP_SERVER_URL after deploying the MCP server
+  "vars": {
+    "MCP_SERVER_URL": "https://cf-ai-dbagent-mcp.codekulkarni.workers.dev/mcp",
+    "GITHUB_CLIENT_ID": "Ov23liVw9bV0Ijmq9tSL"
+  }
+}

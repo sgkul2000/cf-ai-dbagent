@@ -1,0 +1,27 @@
+{
+  "name": "pg-schema-explorer-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that turns any PostgreSQL database into a conversational interface for AI assistants",
+  "license": "ISC",
+  "author": "Shreesh Kulkarni <sgkul2000@gmail.com>",
+  "type": "module",
+  "main": "src/server.js",
+  "bin": {
+    "pg-schema-explorer-mcp": "src/server.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "wrangler dev --port 8788",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.28.0",
+    "dotenv": "^17.3.1",
+    "pg": "^8.13.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250620.0",
+    "wrangler": "^4.0.0"
+  }
+}

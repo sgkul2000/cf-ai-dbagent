@@ -1,0 +1,6 @@
+# Copy this file to .dev.vars for local development.
+# .dev.vars is read by wrangler dev and overrides wrangler.jsonc vars.
+# Never commit .dev.vars -- it contains credentials.
+
+# MCP server URL -- points at the locally running mcp-server (wrangler dev --port 8788)
+MCP_SERVER_URL=http://localhost:8788/mcp

@@ -1,0 +1,13 @@
+# Copy this file to mcp-server/.dev.vars for local development.
+# .dev.vars is read by wrangler dev and overrides wrangler.jsonc vars.
+# Never commit .dev.vars -- it contains credentials.
+
+# Required: local Postgres connection string for Hyperdrive emulation.
+# Wrangler dev uses this in place of the real Hyperdrive binding.
+# Format: postgres://user:password@host:port/database
+CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgres://postgres:postgres@localhost:5432/pagila
+
+# Optional overrides
+# PG_SCHEMA=public
+# PG_MAX_ROWS=1000
+# PG_WRITE_ENABLED=true
